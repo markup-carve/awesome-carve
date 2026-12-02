@@ -2,7 +2,7 @@
 
 > A curated list of Carve resources, tools, editors, and libraries.
 
-[Carve](https://github.com/markup-carve/carve) is a lightweight markup language for documents and the web. It keeps Markdown's familiarity and [Djot](https://djot.net/)'s technical rigor - linear parsing, no expressive blind spots, arbitrary attributes - and adds inline delimiters that look like their output (`/italic/`, `*bold*`, `_underline_`, `~strike~`) plus first-class figures, footnotes, cross-references, citations, admonitions and math.
+[Carve](https://github.com/markup-carve/carve) is a lightweight markup language for documents and the web. It keeps Markdown's familiarity and [Djot](https://djot.net/)'s technical rigor - linear parsing, no expressive blind spots, arbitrary attributes - and adds inline delimiters that look like their output (`/italic/`, `*bold*`, `{_underline_}`, `{~strike~}`) plus first-class figures, footnotes, cross-references, citations, admonitions and math.
 
 ## Contents
 
@@ -130,10 +130,10 @@ Skills and servers for AI coding tools and LLM agents writing Carve.
 
 Render Carve to other output formats. All three engines (carve-js, carve-php, carve-rs) and their language bindings ship the same renderer set, selectable by CLI flag or API.
 
-- **Carve to HTML** - the default output of every engine: [carve-js](https://github.com/markup-carve/carve-js) `renderHtml`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --html`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Html/HtmlRenderer.php) `HtmlRenderer`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_html`.
-- **Carve to Markdown** - [carve-js](https://github.com/markup-carve/carve-js) `renderMarkdown`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --markdown`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/MarkdownExporter.php) `MarkdownExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_markdown`.
-- **Carve to plain text** - [carve-js](https://github.com/markup-carve/carve-js) `renderPlain`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --plain`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/PlainTextExporter.php) `PlainTextExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_plain_text`.
-- **Carve to ANSI (terminal)** - [carve-js](https://github.com/markup-carve/carve-js) `renderAnsi`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --ansi`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/AnsiExporter.php) `AnsiExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_ansi`.
+- **Carve to HTML** - the default output of every engine: [carve-js](https://github.com/markup-carve/carve-js) `render`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve render`, [carve-php](https://github.com/markup-carve/carve-php) `Carve::render()`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_html`.
+- **Carve to Markdown** - [carve-js](https://github.com/markup-carve/carve-js) `toMarkdown`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve render --to markdown`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/MarkdownExporter.php) `MarkdownExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_markdown`.
+- **Carve to plain text** - [carve-js](https://github.com/markup-carve/carve-js) `toPlainText`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve render --to plain`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/PlainTextExporter.php) `PlainTextExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_plain_text`.
+- **Carve to ANSI (terminal)** - [carve-js](https://github.com/markup-carve/carve-js) `toAnsi`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve render --to ansi`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/AnsiExporter.php) `AnsiExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_ansi`.
 - **Carve to PDF** - four routes:
   - [carve-pdf](https://github.com/markup-carve/carve-pdf) - the `crv2pdf` CLI renders via headless Chrome (CDP) with a pluggable PHP or JS Carve backend; also emits standalone HTML, Markdown, and text, with batch and watch modes.
   - [carve-hexapdf](https://github.com/markup-carve/carve-hexapdf) - native PDF via the pure-Ruby HexaPDF engine (no browser).
@@ -147,7 +147,7 @@ Render Carve to other output formats. All three engines (carve-js, carve-php, ca
 
 Tools for migrating from other markup formats to Carve.
 
-- [carve-js `markdownToCarve`](https://github.com/markup-carve/carve-js) - Source-to-source Markdown → Carve converter that handles the syntax where Carve differs from Markdown.
+- [carve-js `importDocument`](https://github.com/markup-carve/carve-js/blob/main/docs/import.md) - GFM, CommonMark, Djot, BBCode and HTML to Carve source (`importDocument(markdown, { from: 'gfm' })`), handling the syntax where Carve differs from Markdown; `carve import --from gfm` on the command line.
 - [carve-php import](https://github.com/markup-carve/carve-php/tree/main/src/Import) - HTML, Markdown, GFM and Djot to Carve through `Carve::importDocument()` and the `carve import` CLI.
 - [docling-carve](https://github.com/markup-carve/docling-carve) - Docling documents and JSON to Carve, with provenance, image assets, review diagnostics, and Python, CLI, HTTP, and MCP interfaces.
 - [pandoc-carve import](https://github.com/markup-carve/pandoc-carve) - Anything pandoc reads (DOCX, LaTeX, RST, Org, ...) → Carve, via the Pandoc AST and the `carve fmt` serializer.
@@ -157,7 +157,7 @@ Tools for migrating from other markup formats to Carve.
 
 Tools supporting lossless bidirectional conversion for content editing workflows. Essential for WYSIWYG integration where content is stored as Carve but edited as HTML — changes made in the visual editor convert back to Carve without losing syntax choices or formatting details.
 
-- [carve-php](https://github.com/markup-carve/carve-php) - Round-trip mode (data attributes for Carve to HTML to Carve) plus an `HtmlToCarve` converter for WYSIWYG editing workflows.
+- [carve-php](https://github.com/markup-carve/carve-php) - Round-trip mode (data attributes for Carve to HTML to Carve) plus HTML import (`Carve::importDocument($html)`) for WYSIWYG editing workflows.
 
 ## Framework Integration
 
