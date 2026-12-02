@@ -39,9 +39,9 @@ Documentation and reference materials for Carve.
 
 Formal syntax specification and grammar definitions.
 
-- [carve `grammar.ebnf`](https://github.com/markup-carve/carve/blob/main/resources/grammar.ebnf) - Normative EBNF grammar plus the PART 9 semantic constraints (the conformance authority).
+- [Carve 0.2 specification](https://github.com/markup-carve/carve/tree/main/spec/0.2) - Normative syntax, AST, HTML, include and tooling rules, one file per area (the conformance authority).
 - [Carve docs](https://markup-carve.github.io/carve/) - Rendered spec, examples, and edge-case reference.
-- [Conformance test suite](https://github.com/markup-carve/carve/tree/main/tests/corpus) - Shared spec corpus: `.crv` input paired with expected `.html`, used by every implementation as a git submodule. Also in djot.js format at [`tests/spec`](https://github.com/markup-carve/carve/tree/main/tests/spec).
+- [Conformance test suite](https://github.com/markup-carve/carve/tree/main/spec/0.2/conformance) - Shared conformance cases with expected output (`examples.json`, clause, extension and refused-tree cases), used by every implementation.
 - [carve-conformance](https://github.com/markup-carve/carve-conformance) - Machine-checked Rocq models of Carve parsing rules, plus cross-format AST compatibility reports against nine external parsers.
 
 ## Parsers & Libraries
@@ -129,10 +129,10 @@ Skills and servers for AI coding tools and LLM agents writing Carve.
 
 Render Carve to other output formats. All three engines (carve-js, carve-php, carve-rs) and their language bindings ship the same renderer set, selectable by CLI flag or API.
 
-- **Carve to HTML** - the default output of every engine: [carve-js](https://github.com/markup-carve/carve-js) `renderHtml`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --html`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Renderer/HtmlRenderer.php) `HtmlRenderer`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_html`.
-- **Carve to Markdown** - [carve-js](https://github.com/markup-carve/carve-js) `renderMarkdown`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --markdown`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Renderer/MarkdownRenderer.php) `MarkdownRenderer`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_markdown`.
-- **Carve to plain text** - [carve-js](https://github.com/markup-carve/carve-js) `renderPlain`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --plain`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Renderer/PlainTextRenderer.php) `PlainTextRenderer`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_plain_text`.
-- **Carve to ANSI (terminal)** - [carve-js](https://github.com/markup-carve/carve-js) `renderAnsi`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --ansi`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Renderer/AnsiRenderer.php) `AnsiRenderer`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_ansi`.
+- **Carve to HTML** - the default output of every engine: [carve-js](https://github.com/markup-carve/carve-js) `renderHtml`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --html`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Html/HtmlRenderer.php) `HtmlRenderer`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_html`.
+- **Carve to Markdown** - [carve-js](https://github.com/markup-carve/carve-js) `renderMarkdown`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --markdown`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/MarkdownExporter.php) `MarkdownExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_markdown`.
+- **Carve to plain text** - [carve-js](https://github.com/markup-carve/carve-js) `renderPlain`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --plain`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/PlainTextExporter.php) `PlainTextExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_plain_text`.
+- **Carve to ANSI (terminal)** - [carve-js](https://github.com/markup-carve/carve-js) `renderAnsi`, [carve-rs](https://github.com/markup-carve/carve-rs) `carve --ansi`, [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Export/AnsiExporter.php) `AnsiExporter`, [carve-py](https://github.com/markup-carve/carve-py) `carve.to_ansi`.
 - **Carve to PDF** - four routes:
   - [carve-pdf](https://github.com/markup-carve/carve-pdf) - the `crv2pdf` CLI renders via headless Chrome (CDP) with a pluggable PHP or JS Carve backend; also emits standalone HTML, Markdown, and text, with batch and watch modes.
   - [carve-hexapdf](https://github.com/markup-carve/carve-hexapdf) - native PDF via the pure-Ruby HexaPDF engine (no browser).
@@ -147,7 +147,7 @@ Render Carve to other output formats. All three engines (carve-js, carve-php, ca
 Tools for migrating from other markup formats to Carve.
 
 - [carve-js `markdownToCarve`](https://github.com/markup-carve/carve-js) - Source-to-source Markdown → Carve converter that handles the syntax where Carve differs from Markdown.
-- [carve-php converters](https://github.com/markup-carve/carve-php/tree/main/src/Converter) - Markdown, HTML, BBCode and Djot → Carve converters, with a `carve` CLI for converting files.
+- [carve-php import](https://github.com/markup-carve/carve-php/tree/main/src/Import) - HTML, Markdown, GFM and Djot to Carve through `Carve::importDocument()` and the `carve import` CLI.
 - [docling-carve](https://github.com/markup-carve/docling-carve) - Docling documents and JSON to Carve, with provenance, image assets, review diagnostics, and Python, CLI, HTTP, and MCP interfaces.
 - [pandoc-carve import](https://github.com/markup-carve/pandoc-carve) - Anything pandoc reads (DOCX, LaTeX, RST, Org, ...) → Carve, via the Pandoc AST and the `carve fmt` serializer.
 - [pdf-to-carve](https://github.com/markup-carve/pdf-to-carve) - PDFs and document images → Carve. Born-digital PDFs convert without AI; scans can use an optional OpenAI-compatible vision path.
