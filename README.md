@@ -82,6 +82,7 @@ Language-specific implementations for parsing and rendering Carve.
 
 Standalone editors and editing support for popular editors and IDEs.
 
+- [browser-carve](https://github.com/markup-carve/browser-carve) - Browser extension that previews `.crv` files on GitHub and highlights Carve source and fenced code.
 - [Carver](https://github.com/josbeir/carver) - Native GNOME note-taking app with rich-text editing, synchronized Carve source and preview, and full-text search.
 - [emacs-carve](https://github.com/markup-carve/emacs-carve) - Emacs major mode for `.crv` files, with highlighting, an imenu heading index and outline support.
 - [helix-carve](https://github.com/markup-carve/helix-carve) - Helix editor support: `languages.toml` entry and runtime queries backed by the tree-sitter-carve grammar.
