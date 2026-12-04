@@ -86,6 +86,7 @@ Standalone editors and editing support for popular editors and IDEs.
 - [emacs-carve](https://github.com/markup-carve/emacs-carve) - Emacs major mode for `.crv` files, with highlighting, an imenu heading index and outline support.
 - [helix-carve](https://github.com/markup-carve/helix-carve) - Helix editor support: `languages.toml` entry and runtime queries backed by the tree-sitter-carve grammar.
 - [intellij-carve](https://github.com/markup-carve/intellij-carve) - JetBrains IDE plugin for `.crv` files, with highlighting, a live split preview and HTML export.
+- [kate-carve](https://github.com/markup-carve/kate-carve) - Syntax highlighting for `.crv` files in Kate, KWrite, KDevelop and other editors built on KSyntaxHighlighting.
 - [obsidian-carve](https://github.com/markup-carve/obsidian-carve) - Obsidian community plugin registering `.crv` notes with safe reading and editable source views; raw HTML is disabled by default.
 - [orca-carve](https://github.com/markup-carve/orca-carve) - Orca editor plugin for `.crv` files: a live preview with highlighted code and copy buttons, KaTeX math, Mermaid diagrams and charts, plus Carve highlighting in the source view.
 - [sublime-carve](https://github.com/markup-carve/sublime-carve) - Sublime Text package for `.crv` files: highlighting with embedded languages in fences, a heading outline, and `carve fmt` and `carve lint` integration. Its companion [sublime-carve-lsp](https://github.com/markup-carve/sublime-carve-lsp) (LSP-carve) adds carve-lsp diagnostics, completion, rename and formatting.
