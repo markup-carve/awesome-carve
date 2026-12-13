@@ -249,6 +249,7 @@ Articles and tutorials for learning Carve.
 - 2026-08: [Pandoc: What survives a conversion?](https://www.dereuromark.de/2026/08/19/pandoc-what-survives-a-conversion/) - Measures round-trip fidelity across the formats Pandoc writes, Carve among them.
 - 2026-09: [From Markdown to Carve](https://www.dereuromark.de/2026/09/24/from-markdown-to-carve/) - Convert a Markdown file, review syntax changes, and lint the Carve output.
 - 2026-10: [Docs that grow up: what Carve does after the first draft](https://www.dereuromark.de/2026/10/23/docs-that-grow-up-what-carve-does-after-the-first-draft/) - Long how-to guides: code inside numbered steps, highlighted diffs, code callouts and shared sections.
+- 2026-12: [Carve 0.2: The evolution in modern markup continues](https://www.dereuromark.de/2026/12/13/carve-0-2-the-evolution-in-modern-markup-continues/) - What changed since 0.1, how to upgrade, and why the engines were rewritten.
 
 ### Tutorials
 
