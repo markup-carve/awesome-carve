@@ -106,11 +106,11 @@ Command-line utilities for working with Carve documents.
 
 ### Validators & Linters
 
-- [`carve lint`](https://github.com/markup-carve/carve-js#cli) - Validator in the carve-js CLI for problems that parse but render wrong, such as broken cross-references and duplicate heading ids. Works as a CI gate and in editors via carve-lsp.
+- [`carve lint`](https://github.com/markup-carve/carve-js/blob/main/docs/cli.md) - Validator in the carve-js CLI for problems that parse but render wrong, such as broken cross-references and duplicate heading ids. Works as a CI gate and in editors via carve-lsp.
 
 ### Formatters
 
-- [`carve fmt`](https://github.com/markup-carve/carve-js#cli) - Canonical formatter in the `carve` CLI of all three engines, with byte-identical output. Leaves the rendered HTML unchanged; `--check` works as a CI gate.
+- [`carve fmt`](https://github.com/markup-carve/carve-js/blob/main/docs/cli.md) - Canonical formatter in the `carve` CLI of all three engines, with byte-identical output. Leaves the rendered HTML unchanged, except in documents large enough to reach a rendering limit based on source length; `--check` works as a CI gate.
 
 ### Styling
 
@@ -157,7 +157,7 @@ Tools for migrating from other markup formats to Carve.
 
 ## Roundtrip Conversion
 
-Tools supporting lossless bidirectional conversion for content editing workflows. Essential for WYSIWYG integration where content is stored as Carve but edited as HTML — changes made in the visual editor convert back to Carve without losing syntax choices or formatting details.
+Tools that convert Carve to HTML and back for content editing workflows, such as WYSIWYG integration where content is stored as Carve but edited as HTML. Supported document structure survives the trip; source details that HTML does not carry, such as unused link definitions and the choice of heading marker, do not.
 
 - [carve-php](https://github.com/markup-carve/carve-php) - Round-trip mode (data attributes for Carve to HTML to Carve) plus HTML import (`Carve::importDocument($html)`) for WYSIWYG editing workflows.
 
