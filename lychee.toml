@@ -8,6 +8,9 @@ remap = [
   "https://github.com/([^/]+)/([^/]+)/blob/(.*) https://raw.githubusercontent.com/$1/$2/$3",
 ]
 
+# A link to a section that is gone is a dead link too.
+include_fragments = "anchor-only"
+
 # Bound the request burst against a single host.
 max_concurrency = 8
 max_retries = 5
