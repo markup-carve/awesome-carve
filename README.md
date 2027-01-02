@@ -250,6 +250,7 @@ Articles and tutorials for learning Carve.
 - 2026-09: [From Markdown to Carve](https://www.dereuromark.de/2026/09/24/from-markdown-to-carve/) - Convert a Markdown file, review syntax changes, and lint the Carve output.
 - 2026-10: [Docs that grow up: what Carve does after the first draft](https://www.dereuromark.de/2026/10/23/docs-that-grow-up-what-carve-does-after-the-first-draft/) - Long how-to guides: code inside numbered steps, highlighted diffs, code callouts and shared sections.
 - 2026-12: [Carve 0.2: The evolution in modern markup continues](https://www.dereuromark.de/2026/12/13/carve-0-2-the-evolution-in-modern-markup-continues/) - What changed since 0.1, how to upgrade, and why the engines were rewritten.
+- 2027-01: [WYSIWYG and clean diffs: why Carve makes a good editor format](https://www.dereuromark.de/2027/01/02/wysiwyg-and-clean-diffs-why-carve-makes-a-good-editor-format/) - Markdown and Carve compared as the storage format behind the same visual editor.
 
 ### Tutorials
 
